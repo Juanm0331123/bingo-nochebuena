@@ -51,9 +51,6 @@
     <h2 id="t-reglas">Qué se juega</h2>
     <div id="figuras" class="figuras" role="radiogroup" aria-label="Figura"></div>
     <p id="detalle" class="detalle"></p>
-    <label class="campo" for="premio">Premio
-      <input id="premio" maxlength="40" autocomplete="off" placeholder="Opcional">
-    </label>
     <div class="campo"><span id="l-apuesta">Apuesta</span>
       <div class="opciones" role="radiogroup" aria-labelledby="l-apuesta" id="apuesta"></div>
     </div>
@@ -62,6 +59,12 @@
     </label>
     <div class="campo" id="campo-cartones"><span id="l-cartones">Cartones por persona</span>
       <div class="opciones" role="radiogroup" aria-labelledby="l-cartones" id="cartones"></div>
+    </div>
+    <label class="campo" for="premio" id="campo-premio">Premio
+      <input id="premio" maxlength="40" autocomplete="off" placeholder="Opcional">
+    </label>
+    <div class="campo" id="campo-pozo"><span>Premio</span>
+      <output id="pozo" for="valor"></output>
     </div>
     <div class="campo"><span id="l-marcado">Marcar los números</span>
       <div class="opciones" role="radiogroup" aria-labelledby="l-marcado" id="marcado"></div>

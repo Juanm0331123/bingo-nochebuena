@@ -135,6 +135,12 @@ dialog .boton { width: 100%; }
   .carton .cambiar { margin: -.8rem 0; }
 }
 
+@media (max-width: 22rem) {
+  .jugamos { gap: .6rem; }
+  .jugamos strong { font-size: 1.05rem; }
+  .jugamos .boton { padding: 0 .6rem; font-size: .85rem; }
+}
+
 /* Con varios cartones se recorre la página */
 .mesa.dos { --celda: min(3.6rem, calc((100vw - 3.4rem) / 5.8)); }
 @media (max-width: 51.99rem) and (orientation: portrait) {

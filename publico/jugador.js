@@ -191,7 +191,7 @@ function pintarMensaje() {
   let texto;
   if (e.estado === 'sala') texto = e.apuesta ? textoPago() : 'Ya estás en la mesa. El host empieza la ronda.';
   else if (!e.yo.enJuego) texto = e.apuesta ? 'La ronda empezó sin tu pago. Juegas en la próxima.' : 'La ronda ya empezó. Entras en la próxima.';
-  else if (gane) texto = otros ? `¡Ganaste! Empataste con ${otros}.` : '¡Ganaste! Tu cartón está confirmado.';
+  else if (gane) texto = otros ? `¡Ganaste! Empataste con ${otros.replace(/\.$/, '')}.` : '¡Ganaste! Tu cartón está confirmado.';
   else if (e.estado === 'revision') texto = menos === 0 ? `${otros} cantó primero. Si tu cartón está completo, canta ya.` : `${otros} cantó bingo.`;
   else if (e.yo.castigo) texto = `Falso bingo. Puedes cantar otra vez en ${plural(e.yo.castigo, 'balota', 'balotas')}.`;
   else if (menos === 0) texto = 'Cartón completo. ¡Cántalo!';
@@ -238,7 +238,7 @@ function pintar(antes) {
   const f = figuras[e.figura];
   if (antes?.figura !== e.figura) $('#jugamos-dibujo').replaceChildren(dibujoFigura(f.muestra));
   $('#jugamos-nombre').textContent = f.nombre;
-  $('#jugamos-detalle').textContent = e.premio ? `Premio: ${e.premio}` : f.detalle;
+  $('#jugamos-detalle').textContent = !e.premio ? f.detalle : `Premio: ${e.premio}${f.formas.length > 1 ? `. ${f.detalle}` : ''}`;
   $('#ver-todas').hidden = e.estado === 'sala';
   if (!antes || antes.cantadas.length !== e.cantadas.length || antes.estado !== e.estado || antes.jugadores !== e.jugadores) pintarSalidas(antes);
   if ($('#todas').open) pintarTodas();

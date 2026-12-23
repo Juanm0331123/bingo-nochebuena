@@ -83,8 +83,6 @@ button.puesto.ausente { background: var(--vino-alto); color: var(--tenue); }
 #bloque-ganadores { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .75rem; min-height: 0; padding-top: .5rem; }
 .historial { display: grid; align-content: start; padding: 0; list-style: none; overflow-y: auto; }
 .historial li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--borde); }
-.historial.con-caja li { grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr) 10.5rem; }
-.historial.con-caja span:last-child:nth-child(4) { text-align: right; }
 .historial strong { font-weight: 750; }
 .historial span { color: var(--tenue); }
 
@@ -103,6 +101,9 @@ dialog .figuras { grid-auto-rows: 7rem; }
 .campo input { width: 100%; height: 3rem; padding: 0 .9rem; border: 0; border-radius: .5rem; background: var(--vino-hondo); box-shadow: inset 0 0 0 1.5px var(--borde); }
 .campo input::placeholder { color: #b98a92; }
 .campo input:disabled { opacity: 1; color: var(--tenue); }
+.campo output { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3rem; padding: 0 .9rem; }
+.campo output strong { font: 800 1.35rem/1 var(--numeros); color: var(--laton); }
+.campo output span { font-weight: 500; color: var(--tenue); white-space: nowrap; }
 #valor { font: 800 1.2rem/1 var(--numeros); font-variant-numeric: lining-nums; }
 #valor::placeholder { font: 500 1rem/1 var(--texto); }
 
