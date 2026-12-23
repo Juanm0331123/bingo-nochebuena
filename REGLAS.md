@@ -12,11 +12,12 @@
 
 - La casilla del centro es libre y cuenta como marcada.
 - No hay dos cartones iguales en la misma ronda.
-- Las balotas y los cartones salen del generador criptográfico del sistema (`crypto.randomInt`). El host no puede elegir ni ver qué viene.
+- Cada balota se elige en el momento de sacarla, al azar entre las que faltan y todas con la misma probabilidad. No hay una lista preparada, y el host no puede escogerla. El giro del bolillero es la animación de una balota que ya se eligió.
+- Las balotas y los cartones salen del generador criptográfico del sistema (`crypto.randomInt`).
 
 ## Una ronda
 
-1. El host elige la figura y, si quiere, un premio.
+1. El host elige la figura y, si quiere, un premio. Con apuesta, el premio se calcula solo.
 2. Mientras no empiece la ronda, cada persona puede cambiar de cartón.
 3. El host empieza y salen las balotas: a mano, o solas cada 7, 10 o 14 segundos.
 4. Cada persona marca sus números. El host también puede activar la marca automática.
@@ -39,9 +40,11 @@ Es opcional, y el programa no mueve dinero: solo lleva la cuenta de lo que se co
 2. Cada persona elige 1, 2 o 3 cartones en su pantalla y ve cuánto debe pagar. Sus cartones aparecen tapados.
 3. El host recibe el pago y marca **Pagó**. Los cartones de esa persona se destapan de inmediato.
 4. Si alguien pide más cartones después de pagar, conserva los que tiene y solo debe la diferencia.
-5. El host ve siempre los cartones pagados, lo recaudado y lo que falta por cobrar.
-6. Al empezar solo juegan los cartones pagados.
-7. Si se reinicia una ronda sin ganador, los pagos se conservan. Una ronda nueva se vuelve a cobrar.
+5. **El premio es el valor del cartón por los cartones pagados.** Con cartones de $1.000 y 12 pagados, el premio es de $12.000. Sube con cada pago y lo ven todos.
+6. El host ve siempre los cartones pagados, lo recaudado y lo que falta por cobrar.
+7. Al empezar solo juegan los cartones pagados.
+8. Si hay empate, el premio se divide en partes iguales. Si se sigue por otra figura, el premio ya se entregó y el host puede poner otro.
+9. Si se reinicia una ronda sin ganador, los pagos se conservan. Una ronda nueva se vuelve a cobrar.
 
 ## Figuras
 

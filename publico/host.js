@@ -160,6 +160,9 @@ function pintarGente(antes) {
   elegir($('#apuesta'), e.apuesta);
   $('#campo-valor').hidden = !e.apuesta;
   $('#campo-cartones').hidden = e.apuesta;
+  $('#campo-premio').hidden = e.apuesta;
+  $('#campo-pozo').hidden = !e.apuesta;
+  $('#pozo').replaceChildren(el('strong', {}, dinero(e.pozo)), el('span', {}, pagados ? `${plural(pagados, 'cartón', 'cartones')} × ${dinero(e.valor)}` : 'Sube con cada pago'));
   $('#valor').disabled = pagados > 0;
   $('#valor').title = pagados ? 'Ya hay pagos marcados con este valor' : '';
   if (document.activeElement !== $('#valor')) $('#valor').value = e.valor ? dinero(e.valor) : '';
@@ -207,17 +210,15 @@ function pintarSala(antes) {
 
   $('#sala').classList.toggle('con-ganadores', e.historial.length > 0);
   $('#bloque-ganadores').hidden = !e.historial.length;
-  $('#historial').classList.toggle('con-caja', e.historial.some((h) => h.recaudado));
   $('#historial').replaceChildren(...e.historial.slice().reverse().map((h) => el('li', {},
     el('span', {}, `Ronda ${h.ronda}`), el('strong', {}, h.nombres.join(' y ')),
-    el('span', {}, h.premio ? `${figuras[h.figura].nombre}: ${h.premio}` : figuras[h.figura].nombre),
-    h.recaudado && el('span', {}, `Recaudado ${dinero(h.recaudado)}`))));
+    el('span', {}, h.premio ? `${figuras[h.figura].nombre}: ${h.premio}` : figuras[h.figura].nombre))));
 
   if (!$('#figuras').children.length) $('#figuras').append(...botonesFigura((figura) => mandar('configurar', { figura })));
   elegir($('#figuras'), e.figura);
   const f = figuras[e.figura];
   $('#detalle').textContent = `${f.detalle}.`;
-  if (document.activeElement !== $('#premio')) $('#premio').value = e.premio;
+  if (!e.apuesta && document.activeElement !== $('#premio')) $('#premio').value = e.premio;
   elegir($('#cartones'), e.cartones);
   elegir($('#marcado'), e.marcado);
   $('#empezar').textContent = `Empezar la ronda ${e.ronda}`;
@@ -298,7 +299,7 @@ function pintarVictoria(conSuspenso) {
     el('div', { clase: 'victoria-texto' }, alto, titulo,
       el('div', { clase: 'victoria-pie' },
         el('p', {}, `${g.length > 1 ? 'Empate. ' : ''}${f.nombre} con ${e.cantadas.length} balotas.`),
-        e.premio && el('p', {}, g.length > 1 ? `Se reparten: ${e.premio}` : `Se lleva: ${e.premio}`))),
+        e.premio && el('p', {}, g.length > 1 ? `Se reparten${e.pozo ? '' : ':'} ${e.premio}${e.pozo ? `: ${dinero(Math.floor(e.pozo / g.length))} para cada persona` : ''}` : `Se lleva: ${e.premio}`))),
     cartones);
   if (!conSuspenso) {
     cartones.classList.add('rayos');
@@ -440,7 +441,7 @@ $('#seguir').addEventListener('click', async () => {
   marcar(figura);
   const premio = el('input', { maxlength: 40, placeholder: 'Opcional', autocomplete: 'off', id: 'otro-premio' });
   const respuesta = await preguntar({
-    titulo: 'Seguir por otra figura', texto: 'Los cartones y las balotas cantadas se quedan como están.',
+    titulo: 'Seguir por otra figura', texto: `Los cartones y las balotas cantadas se quedan como están.${e.pozo ? ` El premio de ${e.premio} ya se ganó: si quieres, pon otro.` : ''}`,
     cuerpo: el('div', { clase: 'reglas' }, grilla, nombre, el('label', { clase: 'campo', for: 'otro-premio' }, 'Premio', premio)),
     si: 'Seguir jugando', no: 'Volver',
   });
@@ -472,7 +473,7 @@ $('#empezar').addEventListener('click', async () => {
     texto: `Falta cobrarle a ${new Intl.ListFormat('es').format(deben)}. Si empiezas ya, solo juegan los cartones pagados.`,
     si: 'Empezar así', no: 'Volver',
   }) !== 'si') return;
-  await mandar('configurar', { premio: $('#premio').value });
+  if (!e.apuesta) await mandar('configurar', { premio: $('#premio').value });
   mandar('empezar');
 });
 $('#premio').addEventListener('change', (ev) => mandar('configurar', { premio: ev.target.value }));

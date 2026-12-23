@@ -127,7 +127,7 @@ tailscale funnel reset
 ## Cómo se juega
 
 1. Cada persona entra y escribe su nombre.
-2. El host elige la figura y el premio, y presiona **Empezar la ronda**.
+2. El host elige la figura y, si quiere, un premio, y presiona **Empezar la ronda**.
 3. Las balotas salen con **Sacar balota**, con la barra espaciadora o solas, cada 7, 10 o 14 segundos.
 4. Quien complete la figura presiona **¡Bingo!** y el servidor revisa el cartón.
 
@@ -137,7 +137,7 @@ Todas las reglas y el dibujo de cada figura están en [REGLAS.md](REGLAS.md).
 
 ### Con apuesta
 
-El host activa **Con apuesta** y escribe el valor del cartón. Cada persona elige cuántos quiere, y se destapan cuando el host marca **Pagó**. El programa no mueve dinero: solo lleva la cuenta.
+El host activa **Con apuesta** y escribe solo el valor del cartón. Cada persona elige cuántos quiere, y se destapan cuando el host marca **Pagó**. El premio se calcula solo: valor del cartón por cartones pagados. El programa no mueve dinero: solo lleva la cuenta.
 
 ![Lista de personas con sus cartones, el valor y la casilla de pago](docs/cobro.png)
 

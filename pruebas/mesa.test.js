@@ -286,9 +286,33 @@ test('quien no pagó no juega esa ronda y vuelve en la siguiente', () => {
   mesa.cantadas = ana.cartones[0].celdas.filter(Boolean);
   mesa.cantarBingo(ana);
   mesa.nuevaRonda();
-  assert.deepEqual(mesa.historial.map((h) => h.recaudado), [2000, undefined]);
+  assert.deepEqual(mesa.historial.map((h) => h.premio), ['$2.000', '']);
   assert.equal(beto.enJuego, true);
   assert.deepEqual([ana.pagado, ana.cartones.length, ana.pide], [0, 0, 1]);
+});
+
+test('con apuesta el premio es el valor por los cartones pagados', () => {
+  const [mesa, ana, beto, caro] = conApuesta('Ana', 'Beto', 'Caro');
+  mesa.configurar({ premio: '10000' });
+  const premio = () => [mesa.vistaHost().premio, mesa.vistaHost().pozo, mesa.vistaJugador(ana).premio];
+  assert.deepEqual(premio(), ['', 0, '']);
+  mesa.pagar(ana.id, true, 1);
+  mesa.pagar(beto.id, true, 1);
+  mesa.pedirCartones(caro, 3);
+  assert.deepEqual(premio(), ['$4.000', 4000, '$4.000']);
+  mesa.pagar(caro.id, true, 3);
+  assert.deepEqual(premio(), ['$10.000', 10000, '$10.000']);
+  mesa.quitar(beto.id);
+  assert.deepEqual(premio(), ['$8.000', 8000, '$8.000']);
+  mesa.empezar();
+  completar(mesa, ana);
+  mesa.cantarBingo(ana);
+  assert.equal(mesa.vistaHost().premio, '$8.000');
+  mesa.seguir({ figura: 'lleno', premio: 'Ancheta' });
+  assert.deepEqual(premio(), ['Ancheta', 0, 'Ancheta']);
+  mesa.nuevaRonda();
+  assert.deepEqual(premio(), ['', 0, '']);
+  assert.deepEqual(mesa.historial.map((h) => h.premio), ['$8.000']);
 });
 
 test('repetir una ronda sin ganador conserva los pagos', () => {
