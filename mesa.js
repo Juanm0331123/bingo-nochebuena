@@ -11,6 +11,7 @@ const TOPE_VALOR = 1_000_000;
 export class ErrorDeJuego extends Error {}
 const exigir = (condicion, mensaje) => { if (!condicion) throw new ErrorDeJuego(mensaje); };
 const limpiar = (texto, largo) => String(texto ?? '').replace(/[\p{C}\s]+/gu, ' ').trim().slice(0, largo).trim();
+const pesos = (n) => `$${n.toLocaleString('es-CO', { useGrouping: 'always' })}`;
 const comparable = (nombre) => nombre.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export class Mesa {
@@ -131,6 +132,16 @@ export class Mesa {
 
   recaudado() {
     return this.apuesta ? this.valor * [...this.jugadores.values()].reduce((suma, j) => suma + j.pagado, 0) : 0;
+  }
+
+  // Con apuesta el premio es todo lo pagado. Si se sigue por otra figura, ya se lo llevó el primer bingo.
+  pozo() {
+    return this.figurasGanadas.length ? 0 : this.recaudado();
+  }
+
+  premioVigente() {
+    if (this.apuesta && !this.figurasGanadas.length) return this.pozo() ? pesos(this.pozo()) : '';
+    return this.premio;
   }
 
   quitar(id) {
@@ -256,11 +267,9 @@ export class Mesa {
 
   anotarGanadores() {
     if (!this.ganadores.length) return;
-    const primera = this.historial.at(-1)?.ronda !== this.ronda;
     this.historial.push({
-      ronda: this.ronda, figura: this.figura, premio: this.premio,
+      ronda: this.ronda, figura: this.figura, premio: this.premioVigente(),
       balotas: this.cantadas.length, nombres: this.ganadores.map((g) => g.nombre),
-      ...(this.apuesta && primera && { recaudado: this.recaudado() }),
     });
     this.figurasGanadas.push(this.figura);
     this.ganadores = [];
@@ -319,7 +328,7 @@ export class Mesa {
 
   comun() {
     return {
-      estado: this.estado, ronda: this.ronda, figura: this.figura, premio: this.premio,
+      estado: this.estado, ronda: this.ronda, figura: this.figura, premio: this.premioVigente(),
       marcado: this.marcado, cantadas: this.cantadas, aviso: this.aviso, apuesta: this.apuesta, valor: this.valor,
     };
   }
@@ -331,7 +340,7 @@ export class Mesa {
       ? jugadores.filter((j) => j.enJuego && Math.min(...j.cartones.map((c) => cuantosFaltan(c.celdas, cantadas, this.figura))) === 1).length
       : 0;
     return {
-      ...this.comun(),
+      ...this.comun(), pozo: this.pozo(),
       cartones: this.cartonesPorPersona, ritmo: this.ritmo, girando: this.girando, giroMs: this.giroMs, aUno,
       proximaEn: this.proxima ? Math.max(0, this.proxima - Date.now()) : null,
       ganadores: this.ganadores, figurasGanadas: this.figurasGanadas, historial: this.historial,
