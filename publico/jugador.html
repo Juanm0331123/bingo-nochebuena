@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b0b1a">
+<title>Bingo de Nochebuena</title>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/fuentes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/jugador.css">
+</head>
+<body>
+<main id="entrada" class="entrada" hidden>
+  <div id="luces"></div>
+  <div class="titular" aria-hidden="true" id="titular"></div>
+  <h1><span>Bingo de</span> <span>Nochebuena</span></h1>
+  <form id="formulario" novalidate>
+    <label for="nombre">¿Cómo te llamas?</label>
+    <input id="nombre" maxlength="18" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" spellcheck="false">
+    <p id="error" class="error" role="alert"></p>
+    <button class="boton principal grande">Pedir mi cartón</button>
+  </form>
+</main>
+
+<main id="mesa" class="mesa" hidden>
+  <header class="cabeza">
+    <p><strong id="yo"></strong><span id="ronda"></span></p>
+    <button class="llave" id="sonido" aria-pressed="true">Sonido</button>
+  </header>
+
+  <section class="arriba">
+    <div class="salidas" id="salidas" aria-label="Últimas balotas"></div>
+    <div class="elige" id="elige" role="radiogroup" aria-labelledby="l-elige" hidden>
+      <p id="l-elige">¿Cuántos cartones juegas?</p>
+    </div>
+    <div class="jugamos" id="jugamos">
+      <div id="jugamos-dibujo"></div>
+      <p><strong id="jugamos-nombre"></strong><span id="jugamos-detalle"></span></p>
+      <button class="boton" id="ver-todas">Ver salidas</button>
+    </div>
+  </section>
+
+  <section class="cartones" id="cartones" aria-label="Tus cartones"></section>
+
+  <footer class="abajo">
+    <p id="mensaje" role="status"></p>
+    <button id="bingo" class="boton principal cantar" disabled>¡Bingo!</button>
+  </footer>
+</main>
+
+<p id="corte" class="corte" role="alert" hidden>Sin conexión. Reconectando…</p>
+<p id="vivo" class="solo-lector" aria-live="polite"></p>
+
+<dialog id="todas">
+  <h2>Balotas que han salido</h2>
+  <div id="todas-tablero" class="todas"></div>
+  <form method="dialog"><button class="boton principal">Volver a mi cartón</button></form>
+</dialog>
+<script type="module" src="/jugador.js"></script>
+</body>
+</html>
