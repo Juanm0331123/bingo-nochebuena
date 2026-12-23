@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo de Nochebuena: host</title>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/fuentes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/host.css">
+</head>
+<body data-vista="sala">
+<header class="cabeza">
+  <h1>Bingo de Nochebuena</h1>
+  <p id="ronda"></p>
+  <nav class="ajustes" aria-label="Ajustes">
+    <button class="llave" data-ajuste="efectos" aria-pressed="true">Efectos</button>
+    <button class="llave" data-ajuste="voz" aria-pressed="true">Voz</button>
+    <button class="llave" data-ajuste="musica" aria-pressed="true">Música</button>
+    <button class="llave suelta" id="pantalla">Pantalla completa</button>
+    <button class="llave suelta" id="reiniciar">Reiniciar todo</button>
+  </nav>
+  <div id="luces"></div>
+</header>
+
+<main id="sala" class="sala">
+  <section class="entrada" aria-labelledby="t-entrada">
+    <h2 id="t-entrada">Entra a jugar</h2>
+    <img id="qr" alt="Código QR para entrar a jugar">
+    <p class="direccion" id="direccion"></p>
+    <div class="redes" id="redes" role="group" aria-label="Red por la que entran"></div>
+    <button class="copiar" id="copiar" type="button">Copiar enlaces para el chat</button>
+    <p class="ayuda" id="ayuda-red"></p>
+  </section>
+
+  <section class="gente" aria-labelledby="t-gente">
+    <h2 id="t-gente">Todavía no entra nadie</h2>
+    <dl class="caja" id="caja">
+      <div><dt>Cartones pagados</dt><dd id="c-cartones"></dd></div>
+      <div><dt>Recaudado</dt><dd id="c-recaudado"></dd></div>
+      <div><dt>Falta cobrar</dt><dd id="c-falta"></dd></div>
+    </dl>
+    <ul id="puestos" class="puestos"></ul>
+    <div id="bloque-ganadores" hidden>
+      <h2>Ganadores</h2>
+      <ul id="historial" class="historial"></ul>
+    </div>
+  </section>
+
+  <section class="reglas" aria-labelledby="t-reglas">
+    <h2 id="t-reglas">Qué se juega</h2>
+    <div id="figuras" class="figuras" role="radiogroup" aria-label="Figura"></div>
+    <p id="detalle" class="detalle"></p>
+    <label class="campo" for="premio">Premio
+      <input id="premio" maxlength="40" autocomplete="off" placeholder="Opcional">
+    </label>
+    <div class="campo"><span id="l-apuesta">Apuesta</span>
+      <div class="opciones" role="radiogroup" aria-labelledby="l-apuesta" id="apuesta"></div>
+    </div>
+    <label class="campo" for="valor" id="campo-valor">Valor del cartón
+      <input id="valor" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Escribe cuánto vale">
+    </label>
+    <div class="campo" id="campo-cartones"><span id="l-cartones">Cartones por persona</span>
+      <div class="opciones" role="radiogroup" aria-labelledby="l-cartones" id="cartones"></div>
+    </div>
+    <div class="campo"><span id="l-marcado">Marcar los números</span>
+      <div class="opciones" role="radiogroup" aria-labelledby="l-marcado" id="marcado"></div>
+    </div>
+    <button id="empezar" class="boton principal grande">Empezar la ronda</button>
+  </section>
+</main>
+
+<main id="juego" class="juego" hidden>
+  <section class="escena" id="escena" aria-label="Bolillero">
+    <canvas id="bolillero"></canvas>
+    <p id="dicho" class="dicho" hidden></p>
+    <p id="banda" class="banda" role="status" hidden></p>
+  </section>
+
+  <aside class="lado" id="lado">
+    <div class="jugamos">
+      <div id="jugamos-dibujo"></div>
+      <div><h2 id="jugamos-nombre"></h2><p id="jugamos-detalle"></p><p id="jugamos-premio" class="premio"></p></div>
+    </div>
+    <dl class="cuentas">
+      <div><dt>Balotas cantadas</dt><dd id="van"></dd></div>
+      <div><dt>A un número de ganar</dt><dd id="a-uno"></dd></div>
+    </dl>
+    <ul id="jugadores" class="jugadores" aria-label="Personas en juego"></ul>
+  </aside>
+
+  <section class="victoria" id="victoria" hidden aria-live="polite"></section>
+
+  <section class="tablero" id="tablero" aria-label="Balotas cantadas"></section>
+
+  <footer class="mandos">
+    <div class="mandos-izquierda" id="mandos-juego">
+      <button id="sacar" class="boton principal grande"><span id="sacar-texto">Sacar balota</span></button>
+      <div class="opciones" role="radiogroup" aria-label="Ritmo" id="ritmo"></div>
+    </div>
+    <div class="mandos-izquierda" id="mandos-victoria" hidden>
+      <button id="cerrar" class="boton principal grande">Cerrar la ronda</button>
+      <button id="seguir" class="boton grande">Seguir por otra figura</button>
+      <p>Si alguien más tiene bingo, puede cantarlo ahora y se reparte.</p>
+    </div>
+    <button id="nueva" class="boton">Reiniciar ronda</button>
+  </footer>
+</main>
+
+<p id="vivo" class="solo-lector" aria-live="assertive"></p>
+<p id="corte" class="corte" role="alert" hidden>Se perdió la conexión con el servidor. Reconectando…</p>
+
+<dialog id="dialogo"><form method="dialog" id="dialogo-cuerpo"></form></dialog>
+<script type="module" src="/host.js"></script>
+</body>
+</html>
