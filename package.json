@@ -1,0 +1,16 @@
+{
+  "name": "bingo-nochebuena",
+  "version": "1.0.0",
+  "description": "Bingo de 75 balotas para jugar en la red de la casa o la oficina",
+  "author": "Juan Miguel León Gómez",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node servidor.js --abrir",
+    "test": "node --test"
+  }
+}
