@@ -1,0 +1,13 @@
+# Despliegue en Render: New > Blueprint y elige este repositorio.
+# Render pide BINGO_CLAVE_HOST al crearlo: es la clave para abrir /host.
+services:
+  - type: web
+    name: bingo-nochebuena
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node servidor.js
+    healthCheckPath: /
+    envVars:
+      - key: BINGO_CLAVE_HOST
+        sync: false
