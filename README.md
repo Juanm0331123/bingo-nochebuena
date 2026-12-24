@@ -80,13 +80,26 @@ Sirve cuando alguien está en otra casa. Hace falta una dirección pública que 
    $env:BINGO_URL="https://mi-pc.mi-red.ts.net"; npm start    # Windows, en PowerShell
    ```
 
+### Opción 3: en un servidor de internet (Render)
+
+Sirve cuando la reunión es en otra casa y no quieres depender de su red ni de tu computador. El juego queda en una dirección fija y el host entra a `/host` desde cualquier aparato con una clave.
+
+1. Sube el proyecto a un repositorio de GitHub (un fork sirve).
+2. En [Render](https://render.com), **New → Blueprint** y elige el repositorio. Usa `render.yaml`.
+3. Render pide `BINGO_CLAVE_HOST`: escribe la clave del host. Sin ella el servidor no arranca.
+4. Abre `https://<tu-servicio>.onrender.com/host`, escribe la clave y pon esa pantalla en el TV. El QR ya muestra la dirección pública.
+
+En el plan gratis el servicio se duerme tras 15 minutos sin visitas y tarda cerca de un minuto en despertar: ábrelo un rato antes de jugar. Si se reinicia, la partida empieza de nuevo y hay que volver a escribir la clave.
+
+`BINGO_CLAVE_HOST` también funciona en la casa: con ella, cualquier aparato de la red puede abrir `/host` escribiendo la clave.
+
 También se puede redirigir el puerto TCP 2412 desde el router hacia el computador del host. Esa conexión va sin cifrar, y algunos proveedores de internet no la permiten.
 
 Los túneles rápidos de Cloudflare (`trycloudflare.com`) no sirven aquí: [no admiten la conexión en vivo](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) (SSE) que usa el juego.
 
 ### Seguridad
 
-- La pantalla del host y los pagos solo funcionan en el computador del host, también si hay un túnel.
+- La pantalla del host y los pagos solo funcionan en el computador del host, también si hay un túnel, salvo para quien escriba `BINGO_CLAVE_HOST` si está puesta.
 - Cualquiera que tenga el enlace puede entrar a jugar. Compártelo solo con tu grupo.
 - No configures el túnel para que cambie el encabezado `Host` a `localhost`.
 - Abre el puerto solo a tu red, no a todo internet, si van a jugar en la misma casa.
@@ -155,7 +168,8 @@ La partida se guarda en `datos/partida.json`: si el computador se reinicia, sigu
 
 | Variable | Para qué | Si no se pone |
 |---|---|---|
-| `BINGO_URL` | Dirección pública que se muestra en el QR | Solo las direcciones de la red local |
+| `BINGO_URL` | Dirección pública que se muestra en el QR | En Render, `RENDER_EXTERNAL_URL`; si no, solo las direcciones de la red local |
+| `BINGO_CLAVE_HOST` | Clave para abrir `/host` desde otro aparato o desde internet | Solo el computador del host abre `/host`; en Render es obligatoria |
 | `BINGO_PUERTO` | Puerto del servidor con `npm start` | `2412` |
 | `BINGO_DATOS` | Carpeta de la partida | `datos/` |
 
@@ -179,7 +193,9 @@ Si tu computador necesita pasos propios de red, ponlos en `red.local.sh`: `inici
 | `publico/jugador.*` | Cartones de cada persona |
 | `publico/luces.js`, `publico/dichos.js` | Luces y telón; dichos de las balotas |
 | `publico/sonido.js`, `publico/voz/` | Efectos y música generados en el navegador; voz del animador |
-| `pruebas/` | Pruebas de las reglas y de la red |
+| `publico/entrar-host.html` | Pantalla de la clave del host |
+| `render.yaml` | Despliegue en Render |
+| `pruebas/` | Pruebas de las reglas, de la red y de la clave del host |
 
 ## Licencias
 
