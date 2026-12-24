@@ -23,11 +23,13 @@ body { height: 100dvh; min-height: 36rem; min-width: 64rem; display: grid; grid-
 .sala { display: grid; grid-template-columns: 26rem minmax(0, 1fr) 32rem; gap: 2.25rem; padding: 3.6rem 1.75rem 2.15rem; min-height: 0; }
 .sala h2 { font-size: 1.6rem; }
 .entrada {
-  display: grid; justify-items: center; align-content: space-between; gap: .8rem; padding: 1.75rem; min-height: 0; border-radius: .9rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: space-between; gap: .8rem; padding: 1.75rem; min-height: 0; border-radius: .9rem;
   background: var(--papel); color: var(--tinta); text-align: center; box-shadow: 0 .4rem 0 var(--papel-hondo);
 }
+.entrada > * { max-width: 100%; }
 .entrada img { width: min(100%, 36vh); aspect-ratio: 1; padding: .9rem; border-radius: .5rem; background: #fff; }
 .direccion { font: 800 1.95rem/1.15 var(--numeros); font-variant-numeric: lining-nums; white-space: nowrap; user-select: all; }
+.direccion.larga { font-size: 1.5rem; white-space: normal; }
 .redes { display: grid; gap: .4rem; width: 100%; }
 .redes:empty { display: none; }
 .redes button {

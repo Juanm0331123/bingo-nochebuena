@@ -197,7 +197,10 @@ function pintarSala(antes) {
     if ($('#qr').getAttribute('src') !== fuente) $('#qr').src = fuente;
     const varias = e.redes.length > 1;
     $('#direccion').hidden = varias;
-    $('#direccion').textContent = sinHttp(red);
+    // Una dirección larga (la de internet) se parte después de los puntos, sin que la copia cambie.
+    const texto = sinHttp(red);
+    $('#direccion').classList.toggle('larga', texto.length > 18);
+    $('#direccion').replaceChildren(...texto.split(/(?<=\.)/).flatMap((trozo, i) => (i ? [el('wbr'), trozo] : [trozo])));
     $('#ayuda-red').textContent = ayudaRed(red, varias);
     $('#redes').replaceChildren(...(varias ? e.redes : []).map((r) =>
       el('button', { type: 'button', 'aria-pressed': String(r === red), onclick: () => { red = r; pintarSala(e); } },
